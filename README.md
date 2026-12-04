@@ -51,3 +51,19 @@ Ou, em Git Bash:
 ```
 
 O script de execução compila os ficheiros Java, cria a pasta `data/` se necessário, copia a base de dados inicial na primeira execução e abre a janela de login.
+
+## Executar sem o VS Code (pasta `dist`)
+
+A pasta `dist/` contém a aplicação já compilada (`Estagio.jar`), as bibliotecas (`dist/lib/`) e a base de dados (`dist/data/AgendamentoFolgas.db`). Só é necessário ter o Java (JRE/JDK 17 ou superior) instalado.
+
+1. Abrir a pasta `dist/` (no Explorador de Ficheiros ou num terminal).
+2. Executar, a partir de dentro de `dist/`:
+
+```bat
+cd dist
+java -jar Estagio.jar
+```
+
+Importante: o comando deve ser executado dentro de `dist/`, porque a aplicação acede à base de dados pelo caminho relativo `data/AgendamentoFolgas.db` e às bibliotecas através de `lib/`.
+
+Para distribuir a aplicação, basta comprimir a pasta `dist/` inteira (incluindo `lib/` e `data/`) num ZIP.
